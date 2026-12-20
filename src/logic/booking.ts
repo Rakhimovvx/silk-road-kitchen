@@ -1,6 +1,6 @@
 import { TIMES, toMinutes } from '@/data/dates';
 import { TABLES } from '@/data/tables';
-import { Booking, Table } from '@/types';
+import { Booking, Customer, OrderItem, Table } from '@/types';
 
 // A table is free if it has no other booking within 2 hours of this time
 export function isFree(table: Table, date: string, time: string, bookings: Booking[]): boolean {
@@ -31,4 +31,27 @@ export function suggestTime(date: string, time: string, guests: number, bookings
     if (findFreeTable(date, t, guests, bookings)) return t;
   }
   return null;
+}
+
+// Create a confirmed booking with a confirmation number like "SRK-4821"
+export function createBooking(
+  customer: Customer,
+  table: Table,
+  date: string,
+  time: string,
+  guests: number,
+  items: OrderItem[]
+): Booking {
+  const number = Math.floor(1000 + Math.random() * 9000);
+  return {
+    id: Date.now().toString(),
+    confirmationNo: `SRK-${number}`,
+    customer,
+    tableNumber: table.number,
+    date,
+    time,
+    guests,
+    status: 'confirmed',
+    preOrder: items.length > 0 ? { items } : undefined,
+  };
 }

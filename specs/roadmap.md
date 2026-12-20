@@ -22,12 +22,12 @@ and merged on its own.
 - [x] Suggest the nearest free time when no table is free (decision in the user flow)
 
 ## Phase 4 — Pre-order
-- [ ] Types `OrderItem` and `PreOrder`; functions `total()` and `startCookingTime()`
-- [ ] Pre-order screen: dishes with − and + buttons, total in UZS, cooking start time
-- [ ] "Add to pre-order" button on the dish details screen
-- [ ] Rule from the chef: a pre-order is only allowed at least 2 hours before the booking
-- [ ] "Confirm booking" creates the `Booking` with status `confirmed` and a confirmation number
-- [ ] "Booking confirmed" screen with the number, date, table and pre-order
+- [x] Types `OrderItem` and `PreOrder`; functions `total()` and `startCookingTime()`
+- [x] Pre-order screen: dishes with − and + buttons, total in UZS, cooking start time
+- [x] "Add to pre-order" button on the dish details screen
+- [x] Rule from the chef: a pre-order is only allowed at least 2 hours before the booking
+- [x] "Confirm booking" creates the `Booking` with status `confirmed` and a confirmation number
+- [x] "Booking confirmed" screen with the number, date, table and pre-order
 
 ## Phase 5 — My Bookings
 - [ ] Save bookings on the phone with AsyncStorage

@@ -1,13 +1,16 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import BigButton from '@/components/big-button';
 import { Colors, Sizes } from '@/constants/colors';
+import { useBooking } from '@/context/booking-context';
 import { formatUZS, getMenuItem } from '@/data/menu';
 
 // Dish details: photo, name, description, price and preparation time
 export default function DishScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const dish = getMenuItem(id);
+  const { addToPreOrder } = useBooking();
 
   if (!dish) {
     return <Text style={styles.text}>Dish not found</Text>;
@@ -23,6 +26,13 @@ export default function DishScreen() {
       <Text style={styles.price}>{formatUZS(dish.price)}</Text>
       <Text style={styles.text}>{dish.description}</Text>
       <Text style={styles.text}>Ready in {dish.prepMinutes} minutes</Text>
+      <BigButton
+        title="Add to pre-order"
+        onPress={() => {
+          addToPreOrder(dish.id);
+          Alert.alert(`${dish.name} added to your pre-order`);
+        }}
+      />
     </ScrollView>
   );
 }
