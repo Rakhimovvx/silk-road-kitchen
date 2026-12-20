@@ -15,11 +15,11 @@ and merged on its own.
 - [x] Dish details screen
 
 ## Phase 3 — Book a table
-- [ ] Types `Table`, `Customer`, `Booking`, `BookingStatus` and mock data for 6 tables
-- [ ] "Book a table" screen as in the wireframe: date, time, guests (− and +)
-- [ ] `isFree(table, date, time)` and `findFreeTable(date, time, guests)` as in the sequence diagram
-- [ ] Show "Table found" or "No table free" with a button to choose another time
-- [ ] Suggest the nearest free time when no table is free (decision in the user flow)
+- [x] Types `Table`, `Customer`, `Booking`, `BookingStatus` and mock data for 6 tables
+- [x] "Book a table" screen as in the wireframe: date, time, guests (− and +)
+- [x] `isFree(table, date, time)` and `findFreeTable(date, time, guests)` as in the sequence diagram
+- [x] Show "Table found" or "No table free" with a button to choose another time
+- [x] Suggest the nearest free time when no table is free (decision in the user flow)
 
 ## Phase 4 — Pre-order
 - [ ] Types `OrderItem` and `PreOrder`; functions `total()` and `startCookingTime()`

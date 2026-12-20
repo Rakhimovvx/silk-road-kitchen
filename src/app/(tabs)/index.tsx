@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import BigButton from '@/components/big-button';
 import { Colors, Sizes } from '@/constants/colors';
@@ -13,7 +13,7 @@ export default function HomeScreen() {
         <Text style={styles.photoText}>🍚 Photo</Text>
       </View>
       <Text style={styles.hours}>Open daily 11:00–23:00</Text>
-      <BigButton title="Book a table" onPress={() => Alert.alert('Coming in phase 3')} />
+      <BigButton title="Book a table" onPress={() => router.push('/book')} />
       <BigButton title="View menu" light onPress={() => router.navigate('/menu')} />
     </ScrollView>
   );
