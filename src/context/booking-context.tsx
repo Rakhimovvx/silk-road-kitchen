@@ -1,4 +1,5 @@
-import { createContext, ReactNode, useContext, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 
 import { nextWeekday } from '@/data/dates';
 import { OTHER_BOOKINGS } from '@/data/tables';
@@ -22,6 +23,7 @@ type BookingState = {
   setQuantity: (menuItemId: string, quantity: number) => void;
   addToPreOrder: (menuItemId: string) => void;
   confirm: () => Booking | null;
+  cancel: (id: string) => void;
   bookings: Booking[]; // bookings of this guest
   allBookings: Booking[]; // this guest + other guests, to check free tables
 };
@@ -39,7 +41,26 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<OrderItem[]>([]);
   const [bookings, setBookings] = useState<Booking[]>([]);
 
+  const [loaded, setLoaded] = useState(false);
+
   const allBookings = [...OTHER_BOOKINGS, ...bookings];
+
+  // Load saved bookings and the customer when the app starts
+  useEffect(() => {
+    async function load() {
+      const savedBookings = await AsyncStorage.getItem('bookings');
+      const savedCustomer = await AsyncStorage.getItem('customer');
+      if (savedBookings) setBookings(JSON.parse(savedBookings));
+      if (savedCustomer) setDraft((d) => ({ ...d, customer: JSON.parse(savedCustomer) }));
+      setLoaded(true);
+    }
+    load();
+  }, []);
+
+  // Save the bookings every time they change
+  useEffect(() => {
+    if (loaded) AsyncStorage.setItem('bookings', JSON.stringify(bookings));
+  }, [bookings, loaded]);
 
   // Set how many of one dish; 0 removes it
   function setQuantity(menuItemId: string, quantity: number) {
@@ -61,13 +82,19 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     const booking = createBooking(draft.customer, table, draft.date, draft.time, draft.guests, dishes);
     setBookings([booking, ...bookings]);
     sendToKitchen(booking);
+    AsyncStorage.setItem('customer', JSON.stringify(draft.customer));
     setItems([]);
     return booking;
   }
 
+  // Cancel a booking: its table becomes free again
+  function cancel(id: string) {
+    setBookings(bookings.map((b) => (b.id === id ? { ...b, status: 'cancelled' } : b)));
+  }
+
   return (
     <BookingContext.Provider
-      value={{ draft, setDraft, items, setQuantity, addToPreOrder, confirm, bookings, allBookings }}>
+      value={{ draft, setDraft, items, setQuantity, addToPreOrder, confirm, cancel, bookings, allBookings }}>
       {children}
     </BookingContext.Provider>
   );

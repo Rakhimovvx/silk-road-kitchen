@@ -30,10 +30,10 @@ and merged on its own.
 - [x] "Booking confirmed" screen with the number, date, table and pre-order
 
 ## Phase 5 — My Bookings
-- [ ] Save bookings on the phone with AsyncStorage
-- [ ] My Bookings screen: list of bookings with date, guests, pre-order and status
-- [ ] "Cancel" button changes the status to `cancelled` and frees the table
-- [ ] Customer name and phone are asked once on the booking screen and saved
+- [x] Save bookings on the phone with AsyncStorage
+- [x] My Bookings screen: list of bookings with date, guests, pre-order and status
+- [x] "Cancel" button changes the status to `cancelled` and frees the table
+- [x] Customer name and phone are asked once on the booking screen and saved
 
 ## Phase 6 — Polish
 - [ ] Check every button is at least 56 px high and text at least 18 pt
