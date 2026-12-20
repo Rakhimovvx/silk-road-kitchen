@@ -2,7 +2,10 @@ import { createContext, ReactNode, useContext, useState } from 'react';
 
 import { nextWeekday } from '@/data/dates';
 import { OTHER_BOOKINGS } from '@/data/tables';
-import { Booking, Customer } from '@/types';
+import { createBooking, findFreeTable } from '@/logic/booking';
+import { sendToKitchen } from '@/logic/kitchen';
+import { canPreOrder } from '@/logic/preorder';
+import { Booking, Customer, OrderItem } from '@/types';
 
 // The booking the guest is making right now
 export type Draft = {
@@ -15,13 +18,17 @@ export type Draft = {
 type BookingState = {
   draft: Draft;
   setDraft: (d: Draft) => void;
+  items: OrderItem[]; // dishes of the pre-order being made
+  setQuantity: (menuItemId: string, quantity: number) => void;
+  addToPreOrder: (menuItemId: string) => void;
+  confirm: () => Booking | null;
   bookings: Booking[]; // bookings of this guest
   allBookings: Booking[]; // this guest + other guests, to check free tables
 };
 
 const BookingContext = createContext<BookingState | null>(null);
 
-// Keeps the draft and the bookings for all screens
+// Keeps the draft, the pre-order and the bookings for all screens
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [draft, setDraft] = useState<Draft>({
     date: nextWeekday(5),
@@ -29,12 +36,38 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     guests: 4,
     customer: { name: '', phone: '' },
   });
-  const [bookings] = useState<Booking[]>([]);
+  const [items, setItems] = useState<OrderItem[]>([]);
+  const [bookings, setBookings] = useState<Booking[]>([]);
 
   const allBookings = [...OTHER_BOOKINGS, ...bookings];
 
+  // Set how many of one dish; 0 removes it
+  function setQuantity(menuItemId: string, quantity: number) {
+    const others = items.filter((i) => i.menuItemId !== menuItemId);
+    setItems(quantity > 0 ? [...others, { menuItemId, quantity }] : others);
+  }
+
+  // Add one more of a dish
+  function addToPreOrder(menuItemId: string) {
+    const current = items.find((i) => i.menuItemId === menuItemId);
+    setQuantity(menuItemId, (current?.quantity ?? 0) + 1);
+  }
+
+  // Create the booking and the pre-order, notify the kitchen (sequence diagram, step 5)
+  function confirm(): Booking | null {
+    const table = findFreeTable(draft.date, draft.time, draft.guests, allBookings);
+    if (!table) return null;
+    const dishes = canPreOrder(draft.date, draft.time) ? items : [];
+    const booking = createBooking(draft.customer, table, draft.date, draft.time, draft.guests, dishes);
+    setBookings([booking, ...bookings]);
+    sendToKitchen(booking);
+    setItems([]);
+    return booking;
+  }
+
   return (
-    <BookingContext.Provider value={{ draft, setDraft, bookings, allBookings }}>
+    <BookingContext.Provider
+      value={{ draft, setDraft, items, setQuantity, addToPreOrder, confirm, bookings, allBookings }}>
       {children}
     </BookingContext.Provider>
   );

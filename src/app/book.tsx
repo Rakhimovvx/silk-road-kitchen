@@ -1,4 +1,5 @@
-import { Alert, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { router } from 'expo-router';
+import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import BigButton from '@/components/big-button';
 import Chip from '@/components/chip';
@@ -64,7 +65,7 @@ export default function BookScreen() {
       )}
 
       <BigButton title="Continue" disabled={!table || !hasContact}
-        onPress={() => Alert.alert('Pre-order comes in phase 4')} />
+        onPress={() => router.push('/pre-order')} />
     </ScrollView>
   );
 }
