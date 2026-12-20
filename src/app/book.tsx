@@ -21,12 +21,12 @@ export default function BookScreen() {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <Text style={styles.label}>Date</Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+      <View style={styles.wrap}>
         {nextDays().map((d) => (
           <Chip key={d} label={dateLabel(d)} selected={d === draft.date}
             onPress={() => setDraft({ ...draft, date: d })} />
         ))}
-      </ScrollView>
+      </View>
 
       <Text style={styles.label}>Time</Text>
       <View style={styles.wrap}>

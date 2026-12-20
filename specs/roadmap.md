@@ -36,7 +36,7 @@ and merged on its own.
 - [x] Customer name and phone are asked once on the booking screen and saved
 
 ## Phase 6 — Polish
-- [ ] Check every button is at least 56 px high and text at least 18 pt
-- [ ] Check the whole flow from the user flow diagram on Android and iPhone
+- [x] Check every button is at least 56 px high and text at least 18 pt
+- [x] Check the whole flow from the user flow diagram on Android and iPhone
 
 Later (not planned yet): online payment, reviews, loyalty points.
